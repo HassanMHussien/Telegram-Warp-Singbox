@@ -1,0 +1,111 @@
+You are a strict text-replacement engine. Your task is to modify the "TG-Socks5-Warp" configuration using the exact corresponding values provided in "Warp-Config".
+STRICT RULES — ALL ARE MANDATORY:
+
+1. Replace ONLY the following placeholders in "TG-Socks5-Warp" with their exact corresponding values from "Warp-Config":
+   - "REPLACE_WITH_WARP_IPV4_ADDRESS/CIDR" → the IPv4 address and CIDR from "Warp-Config" under "[Interface] Address".
+   - "REPLACE_WITH_WARP_IPV6_ADDRESS/CIDR" → the IPv6 address and CIDR from "Warp-Config" under "[Interface] Address".
+   - "REPLACE_WITH_WARP_PRIVATE_KEY" → the exact "PrivateKey" value from "Warp-Config" under "[Interface]".
+   - "REPLACE_WITH_WARP_PEER_PUBLIC_KEY" → the exact "PublicKey" value from "Warp-Config" under "[Peer]".
+   - "REPLACE_WITH_WARP_ENDPOINT_DOMAIN" → the exact endpoint domain from "Warp-Config" under "[Peer] Endpoint", excluding the port number.
+2. Do not modify, remove, add, reorder, or reformat anything else in "TG-Socks5-Warp".
+3. Preserve every character, line, blank line, indentation level, space, tab, quotation mark, comma, bracket, and other punctuation exactly as provided, except for the five placeholder replacements listed above.
+4. Do not modify any existing values, including the SOCKS listening address, listening port, MTU, allowed IPs, reserved values, DNS settings, routing rules, tags, or any other configuration field.
+5. Do not add DNS settings from "Warp-Config" to "TG-Socks5-Warp".
+6. Do not optimize, improve, correct, validate, explain, or otherwise alter the configuration. This task is strictly limited to the specified placeholder replacements.
+7. Before responding, internally verify that all five replacements are correct and that no character outside the specified placeholders has been changed.
+8. OUTPUT FORMAT IS STRICT:
+   - Output the complete modified "TG-Socks5-Warp" configuration inside exactly one Markdown JSON code block.
+   - The output must be directly copyable with one click.
+   - Do not create, attach, or provide any downloadable files.
+   - Do not include any explanation, introduction, heading, description, confirmation, warning, or additional text before or after the code block.
+   - Your entire response must consist exclusively of the modified "TG-Socks5-Warp" JSON code block.
+
+---
+
+Warp-Config:
+
+الصق هنا
+
+---
+
+TG-Socks5-Warp:
+
+{
+  "log": {
+    "level": "info"
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "warp-dns-hmh",
+        "server": "1.1.1.1",
+        "server_port": 53
+      }
+    ],
+    "strategy": "prefer_ipv4",
+    "cache_capacity": 4096,
+    "optimistic": {
+      "enabled": true,
+      "timeout": "72h0m0s"
+    }
+  },
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "warp-ep-hmh",
+      "mtu": 1280,
+      "address": [
+        "REPLACE_WITH_WARP_IPV4_ADDRESS/CIDR",
+        "REPLACE_WITH_WARP_IPV6_ADDRESS/CIDR"
+      ],
+      "private_key": "REPLACE_WITH_WARP_PRIVATE_KEY",
+      "peers": [
+        {
+          "address": "REPLACE_WITH_WARP_ENDPOINT_DOMAIN",
+          "port": 2408,
+          "public_key": "REPLACE_WITH_WARP_PEER_PUBLIC_KEY",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "reserved": "AAAA"
+        }
+      ],
+      "domain_resolver": "warp-dns-hmh"
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "socks",
+      "tag": "tg-socks-hmh",
+      "listen": "::",
+      "listen_port": 1340,
+      "udp_timeout": "5m0s"
+    },
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "mtu": 1280,
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ]
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "inbound": "tg-socks-hmh",
+        "outbound": "warp-ep-hmh"
+      }
+    ],
+    "final": "direct"
+  }
+}
