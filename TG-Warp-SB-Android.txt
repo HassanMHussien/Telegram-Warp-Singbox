@@ -38,7 +38,7 @@ TG-Socks5-Warp:
     "servers": [
       {
         "type": "udp",
-        "tag": "warp-dns",
+        "tag": "warp-dns-hmh",
         "server": "1.1.1.1",
         "server_port": 53
       }
@@ -53,7 +53,7 @@ TG-Socks5-Warp:
   "endpoints": [
     {
       "type": "wireguard",
-      "tag": "warp-ep",
+      "tag": "warp-ep-hmh",
       "mtu": 1280,
       "address": [
         "REPLACE_WITH_WARP_IPV4_ADDRESS/CIDR",
@@ -72,13 +72,13 @@ TG-Socks5-Warp:
           "reserved": "AAAA"
         }
       ],
-      "domain_resolver": "warp-dns"
+      "domain_resolver": "warp-dns-hmh"
     }
   ],
   "inbounds": [
     {
       "type": "socks",
-      "tag": "tg-socks",
+      "tag": "tg-socks-hmh",
       "listen": "::",
       "listen_port": 1340,
       "udp_timeout": "5m0s"
@@ -93,8 +93,8 @@ TG-Socks5-Warp:
   "route": {
     "rules": [
       {
-        "inbound": "tg-socks",
-        "outbound": "warp-ep"
+        "inbound": "tg-socks-hmh",
+        "outbound": "warp-ep-hmh"
       }
     ],
     "final": "direct"
